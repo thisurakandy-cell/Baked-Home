@@ -1262,19 +1262,6 @@
   co.onclick = () => { note.textContent = 'Checkout is not connected yet. Hook this button up to WhatsApp, email or a payment page to receive orders.'; };
 
 
-  // [17c] BOXES pager (6 per page, arrows)
-  const boxes = [...document.querySelectorAll('#rail .item')], PER = 6;
-  let pg = 0;
-  const pages = Math.ceil(boxes.length / PER);
-  function showPage() {
-    boxes.forEach((b, i) => b.hidden = Math.floor(i / PER) !== pg);
-    document.getElementById('prev').disabled = pg === 0;
-    document.getElementById('next').disabled = pg >= pages - 1;
-  }
-  document.getElementById('prev').onclick = () => { pg = Math.max(0, pg - 1); showPage(); };
-  document.getElementById('next').onclick = () => { pg = Math.min(pages - 1, pg + 1); showPage(); };
-  showPage();
-
   // [17d] FOOTER LOGO: uses the same picture as the top logo
   document.getElementById('foot-logo').src = document.querySelector('img[src^="data:image/png"]').src;
 
